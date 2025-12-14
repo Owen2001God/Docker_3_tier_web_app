@@ -71,8 +71,11 @@ Docker_3_Tier_project/
 
 ### Steps
 
-```bash
 docker compose up --build
+Open your browser and go to:http://localhost:8080
+
+<img width="1917" height="920" alt="Dashboard" src="https://github.com/user-attachments/assets/73aca560-ac8b-4774-a539-f21c4d530cf5" />
 
 
 
+<img width="1919" height="905" alt="users" src="https://github.com/user-attachments/assets/ef16f1de-1f2f-40e6-904d-9b8e1e8de0bc" />
