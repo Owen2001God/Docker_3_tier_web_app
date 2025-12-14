@@ -1,18 +1,26 @@
-const mysql = require("mysql2");
+const mysql = require("mysql2/promise");
 
-const connection = mysql.createConnection({
-  host: "db",          // MySQL service name
+const pool = mysql.createPool({
+  host: "db",
   user: "root",
   password: "root",
-  database: "appdb"
+  database: "appdb",
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
-connection.connect((err) => {
-  if (err) {
-    console.error("❌ MySQL connection failed:", err);
-    return;
+async function testConnection() {
+  try {
+    const connection = await pool.getConnection();
+    console.log("✅ Connected to MySQL");
+    connection.release();
+  } catch (err) {
+    console.error("❌ MySQL not ready, retrying in 5 seconds...");
+    setTimeout(testConnection, 5000);
   }
-  console.log("✅ Connected to MySQL");
-});
+}
 
-module.exports = connection;
+testConnection();
+
+module.exports = pool;

@@ -6,36 +6,49 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Create table if not exists
-db.query(`
-  CREATE TABLE IF NOT EXISTS users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100)
-  )
-`);
+// Create table if not exists (ASYNC)
+async function initDB() {
+  try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100),
+        email VARCHAR(100)
+      )
+    `);
+    console.log("✅ users table ready");
+  } catch (err) {
+    console.error("❌ Table creation failed:", err);
+  }
+}
+
+initDB();
 
 // POST – save user data
-app.post("/users", (req, res) => {
+app.post("/users", async (req, res) => {
   const { name, email } = req.body;
 
-  const sql = "INSERT INTO users (name, email) VALUES (?, ?)";
-  db.query(sql, [name, email], (err) => {
-    if (err) {
-      return res.status(500).json({ message: "DB error" });
-    }
+  try {
+    await db.query(
+      "INSERT INTO users (name, email) VALUES (?, ?)",
+      [name, email]
+    );
     res.json({ message: "User saved successfully" });
-  });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "DB error" });
+  }
 });
 
 // GET – fetch users
-app.get("/users", (req, res) => {
-  db.query("SELECT * FROM users", (err, results) => {
-    if (err) {
-      return res.status(500).json({ message: "DB error" });
-    }
-    res.json(results);
-  });
+app.get("/users", async (req, res) => {
+  try {
+    const [rows] = await db.query("SELECT * FROM users");
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "DB error" });
+  }
 });
 
 app.listen(3000, () => {
