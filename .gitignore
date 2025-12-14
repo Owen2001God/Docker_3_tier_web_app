@@ -1,0 +1,16 @@
+# Node modules
+backend/node_modules/
+
+# Environment files
+.env
+
+# Docker
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

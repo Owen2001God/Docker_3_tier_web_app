@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>User Management Dashboard</h1>
+    <p>Dockerized Full Stack Application</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Add User Card -->
+    <section class="card">
+      <h2>Add User</h2>
+      <form id="userForm">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email Address" required />
+        <button type="submit">Add User</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <!-- User List Card -->
+    <section class="card">
+      <h2>Registered Users</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody id="userTable">
+          <!-- Data will come here -->
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Built with Docker • Node.js • MySQL</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
